@@ -490,4 +490,27 @@ const quotes = [
   },
 ];
 
-// call pickFromArray with the quotes array to check you get a random quote
+const quoteElement = document.getElementById("quote");
+const authorElement = document.getElementById("author");
+const newQuoteButton = document.getElementById("new-quote");
+
+let currentQuote;
+
+function showRandomQuote() {
+  let newQuote = pickFromArray(quotes);
+
+  // pick again if it is the same as the quote on screen
+  while (newQuote === currentQuote) {
+    newQuote = pickFromArray(quotes);
+  }
+
+  currentQuote = newQuote;
+  quoteElement.innerText = newQuote.quote;
+  authorElement.innerText = newQuote.author;
+}
+
+// 1. show a quote when the page loads
+showRandomQuote();
+
+// 2. show a new quote each time the button is clicked
+newQuoteButton.addEventListener("click", showRandomQuote);
